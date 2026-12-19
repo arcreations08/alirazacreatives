@@ -1,0 +1,235 @@
+/* ==========================================================================
+   AR Creations — Fashion Campaigns (Compact Headers -> Inside Folder View)
+   ========================================================================== */
+
+.fc-hero {
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.fc-hero__title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.fc-hero__sub {
+  max-width: 640px;
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+/* Compact 3-Column Outer Grid for Campaign Headers */
+.fc-folders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 340px));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: start;
+  padding-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.fc-folder-card {
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.fc-folder-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brand-indigo);
+  box-shadow: var(--shadow-md);
+}
+
+.fc-folder-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.65s var(--ease-out-expo);
+}
+
+.fc-folder-card:hover img {
+  transform: scale(1.04);
+}
+
+.fc-folder-meta {
+  padding: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.fc-folder-title {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.fc-folder-cta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--brand-indigo);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Inside-Folder View (Opens when a Header card is clicked) */
+.fc-inside-view {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.fc-inside-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.fc-inside-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin: 4px 0 0;
+}
+
+/* Alternating Left -> Right -> Left -> Right Scroll Sequence */
+.fc-sequence-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 7vw, 6rem);
+}
+
+.fc-seq-item {
+  width: min(68%, 720px);
+  position: relative;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.fc-seq-item.is-left {
+  align-self: flex-start;
+}
+
+.fc-seq-item.is-right {
+  align-self: flex-end;
+}
+
+@media (max-width: 820px) {
+  .fc-seq-item {
+    width: 100%;
+  }
+}
+
+.fc-seq-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.fc-seq-media img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.fc-seq-item:hover .fc-seq-media img {
+  transform: scale(1.04);
+}
+
+.fc-seq-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: 0 4px;
+}
+
+.fc-seq-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.fc-seq-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Empty State */
+.fc-empty {
+  padding: clamp(2.5rem, 5vw, 4rem);
+  border-radius: var(--radius-xl);
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-strong);
+  text-align: center;
+}
+
+/* Lightbox Modal */
+.fc-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  background: rgba(5, 6, 10, 0.92);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+}
+
+.fc-lightbox[hidden] {
+  display: none;
+}
+
+.fc-lightbox__img {
+  max-width: min(1100px, 92vw);
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.fc-lightbox__bar {
+  width: min(1100px, 92vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+  color: #f5f7fb;
+}
+
+.fc-lightbox__close {
+  position: fixed;
+  top: 22px;
+  right: 26px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.5rem;
+  cursor: pointer;
+}

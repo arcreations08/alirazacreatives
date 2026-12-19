@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News &amp; Prompts — Ali Raza Creatives</title>
+  <meta
+    name="description"
+    content="AI image and video prompts, guides, and tutorials by Ali Raza (AR Creations)."
+  />
+  <link rel="icon" type="image/png" href="../assets/profile/ar-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/cinema-motion.css" />
+  <link rel="stylesheet" href="blog.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--indigo"></div>
+    <div class="ambient-orb ambient-orb--coral"></div>
+    <div class="ambient-orb ambient-orb--amber"></div>
+  </div>
+  <canvas id="constellation-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand-mark" aria-label="Ali Raza Creatives Home">
+        <img src="../assets/profile/ar-logo.png" alt="Ali Raza Creatives Logo" class="brand-logo-img" />
+        <span>Ali Raza Creatives</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <button class="mobile-toggle" id="mobile-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          Menu
+        </button>
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../portfolio.html">Projects</a></li>
+          <li><a href="../fashion-campaigns.html">Fashion Campaigns</a></li>
+          <li><a href="index.html" style="color: var(--brand-indigo);">News &amp; Prompts</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button class="theme-btn" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section" style="padding-top: clamp(2.5rem, 5vw, 4rem);">
+      <div class="container">
+        <div style="margin-bottom: var(--space-8);">
+          <span class="eyebrow">AR Creations // Journal</span>
+          <h1 class="section-title" style="font-size: var(--text-3xl); margin-top: var(--space-2);">
+            News &amp; <span class="gradient-text">Prompts.</span>
+          </h1>
+          <p class="section-lead">
+            Free AI image &amp; video prompts, creative guides, and breakdowns. Click any article to read and copy prompts.
+          </p>
+        </div>
+
+        <div class="blog-grid" id="all-posts-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="studio-dock" aria-label="Studio Quick Dock">
+    <a href="../index.html" class="dock-link">Home</a>
+    <a href="../portfolio.html" class="dock-link">Projects</a>
+    <a href="../fashion-campaigns.html" class="dock-link">Fashion</a>
+    <a href="index.html" class="dock-link" style="color: var(--brand-indigo);">News</a>
+    <a href="../index.html#contact" class="dock-link">Contact</a>
+  </nav>
+
+  <footer class="site-footer" style="padding-bottom: 5.5rem;">
+    <div class="container footer-row">
+      <span>&copy; <span id="year"></span> Ali Raza Creatives (alirazacreatives.com). All rights reserved.</span>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; font-size: var(--text-xs);">
+        <a href="../about.html">About</a>
+        <a href="../privacy-policy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../index.html" class="btn btn--secondary btn--sm">&larr; Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Clean Article & Prompt Reader Modal -->
+  <div class="modal-backdrop" id="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title" hidden>
+    <div class="modal-dialog reader-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" id="reader-cat">Category</span>
+          <h2 id="reader-title" class="section-title" style="margin: 0; font-size: var(--text-xl);"></h2>
+        </div>
+        <button class="modal-close" id="reader-close" type="button" aria-label="Close reader">&times;</button>
+      </div>
+
+      <div class="reader-scroll" id="reader-scroll">
+        <img id="reader-hero-img" class="reader-hero-img" src="" alt="" hidden />
+        <div class="reader-article" id="reader-body"></div>
+      </div>
+
+      <div class="theater-controls">
+        <div style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+          <button class="btn btn--secondary btn--sm" id="reader-prev" type="button">&larr; Prev Post</button>
+          <button class="btn btn--secondary btn--sm" id="reader-next" type="button">Next Post &rarr;</button>
+        </div>
+        <a href="../index.html#contact" class="btn btn--primary btn--sm">
+          Work With Us &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/portfolio-data.js?v=5"></script>
+  <script src="../scripts/main.js?v=5"></script>
+  <script src="blog-data.js"></script>
+  <script src="blog.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="../scripts/cinema-motion.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* ==========================================================================
+   AR Creations — Cinema OS Token System (v4)
+   Deep Obsidian Studio + Cinema Gold + Electric Cyan + Neon Rose
+   ========================================================================== */
+
+:root {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.5rem, 2.4vw, 2rem);
+  --text-3xl: clamp(2rem, 3.6vw, 2.85rem);
+  --text-hero: clamp(2.75rem, 6.2vw, 5.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 9999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-normal: 320ms;
+
+  --container-max: 1240px;
+
+  /* Light Studio Mode */
+  --bg-primary: #f5f4f0;
+  --bg-secondary: #eae8e1;
+  --bg-elevated: rgba(255, 255, 255, 0.86);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --text-primary: #0c0e14;
+  --text-secondary: #3b4050;
+  --text-muted: #5a6072;
+  --border-subtle: rgba(12, 14, 20, 0.1);
+  --border-strong: rgba(12, 14, 20, 0.22);
+
+  --brand-indigo: #00b4d8;
+  --brand-indigo-glow: rgba(0, 180, 216, 0.25);
+  --brand-amber: #d97706;
+  --brand-coral: #e11d48;
+  --brand-emerald: #059669;
+  --accent-gradient: linear-gradient(135deg, #00b4d8 0%, #e11d48 52%, #f59e0b 100%);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.16);
+}
+
+/* Cinema Obsidian Dark Mode (Default) */
+[data-theme="dark"] {
+  --bg-primary: #05060a;
+  --bg-secondary: #0c0f18;
+  --bg-elevated: rgba(15, 19, 30, 0.84);
+  --bg-glass: rgba(10, 13, 22, 0.74);
+  --text-primary: #f5f7fb;
+  --text-secondary: #b4bdd0;
+  --text-muted: #7e879c;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --brand-indigo: #00f5d4;
+  --brand-indigo-glow: rgba(0, 245, 212, 0.26);
+  --brand-amber: #ffbe0b;
+  --brand-coral: #ff006e;
+  --brand-emerald: #34d399;
+  --accent-gradient: linear-gradient(135deg, #00f5d4 0%, #ff006e 50%, #ffbe0b 100%);
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 18px 46px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-primary: #05060a;
+    --bg-secondary: #0c0f18;
+    --bg-elevated: rgba(15, 19, 30, 0.84);
+    --bg-glass: rgba(10, 13, 22, 0.74);
+    --text-primary: #f5f7fb;
+    --text-secondary: #b4bdd0;
+    --text-muted: #7e879c;
+    --border-subtle: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.2);
+    --brand-indigo: #00f5d4;
+    --brand-indigo-glow: rgba(0, 245, 212, 0.26);
+    --brand-amber: #ffbe0b;
+    --brand-coral: #ff006e;
+    --brand-emerald: #34d399;
+    --accent-gradient: linear-gradient(135deg, #00f5d4 0%, #ff006e 50%, #ffbe0b 100%);
+  }
+}

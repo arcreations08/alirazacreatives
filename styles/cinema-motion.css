@@ -1,0 +1,577 @@
+/* ==========================================================================
+   AR Creations — DesignStein-Inspired Cinema Motion Layer
+   Lenis Smooth Scroll + GSAP ScrollTrigger + Specular Hover Reveal + Curtain
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Seamless Page Transition Curtain */
+.cinema-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #05060a;
+  pointer-events: none;
+  transform: translateY(100%);
+  transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cinema-curtain.is-entering {
+  transform: translateY(0%);
+}
+
+.cinema-curtain.is-leaving {
+  transform: translateY(-100%);
+}
+
+.cinema-curtain__label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brand-indigo);
+  opacity: 0.9;
+}
+
+/* Specular Hover-Reveal Sheen on Cards */
+.project-card,
+.post-card,
+.wf-card,
+.tool-card,
+.cta-card {
+  --mx: 50%;
+  --my: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-card::after,
+.post-card::after,
+.wf-card::after,
+.tool-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(0, 245, 212, 0.13),
+    rgba(255, 0, 110, 0.06) 40%,
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover::after,
+.post-card:hover::after,
+.wf-card:hover::after,
+.tool-card:hover::after {
+  opacity: 1;
+}
+
+/* Split-Word Reveal Helper */
+.ds-word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.ds-word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-curtain {
+    display: none !important;
+  }
+  .project-card::after,
+  .post-card::after,
+  .wf-card::after,
+  .tool-card::after {
+    display: none !important;
+  }
+  .rik-ticker-track {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   After-Hero Infinite Projects Ticker (riksamanta.com style)
+   ========================================================================== */
+.rik-ticker-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0 clamp(2rem, 4vw, 3rem);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.rik-ticker-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.25rem;
+  width: max-content;
+  animation: rik-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.rik-ticker-section:hover .rik-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes rik-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.rik-ticker-card {
+  position: relative;
+  flex: 0 0 300px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.rik-ticker-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: var(--brand-indigo);
+  box-shadow: var(--shadow-md);
+}
+
+.rik-ticker-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.rik-ticker-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.rik-ticker-card:hover .rik-ticker-card__media img {
+  transform: scale(1.07);
+}
+
+.rik-ticker-card__body {
+  padding: 0.9rem 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.rik-ticker-card__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rik-ticker-card__tag {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-indigo-glow);
+  color: var(--brand-indigo);
+}
+
+/* ==========================================================================
+   Selected Studio Highlights — Rik Samanta Curved Portrait Arc + Glow
+   ========================================================================== */
+#showcase .coverflow-stage {
+  position: relative;
+  height: clamp(390px, 48vw, 490px) !important;
+  perspective: none !important;
+  overflow: visible;
+}
+
+#showcase .coverflow-stage::before {
+  content: "";
+  position: absolute;
+  inset: -40px 5% -20px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(124, 58, 237, 0.28), rgba(0, 245, 212, 0.08) 45%, transparent 72%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#showcase .coverflow-card {
+  width: clamp(210px, 21vw, 275px) !important;
+  height: auto !important;
+  aspect-ratio: 3 / 4.25 !important;
+  border-radius: 22px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease, box-shadow 0.35s ease !important;
+}
+
+/* ==========================================================================
+   Portfolio Fullscreen Video Showcase (riksamanta.com style)
+   ========================================================================== */
+.fs-reel-section {
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.fs-reel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  width: min(1480px, 96vw);
+  margin: 0 auto;
+}
+
+.fs-reel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 86vh;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #05060a;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+}
+
+.fs-reel-frame iframe,
+.fs-reel-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.fs-reel-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(5, 6, 10, 0.28);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.fs-reel-play:hover {
+  background: rgba(5, 6, 10, 0.45);
+}
+
+.fs-reel-play__btn {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 245, 212, 0.92);
+  color: #05060a;
+  font-size: 1.6rem;
+  box-shadow: 0 12px 32px rgba(0, 245, 212, 0.35);
+}
+
+/* ==========================================================================
+   Auto Next-Page Scroll Trigger Pill
+   ========================================================================== */
+.next-page-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  z-index: 3500;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--brand-indigo);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+}
+
+.next-page-toast.is-active {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.next-page-toast__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--brand-indigo);
+  transition: width 0.85s linear;
+}
+
+.next-page-toast.is-active .next-page-toast__bar {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Creative Contact Social Buttons & Upgraded Project Brief Form
+   ========================================================================== */
+.social-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin-top: var(--space-6);
+}
+
+.social-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.social-cta-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.social-cta-btn.is-ig:hover {
+  border-color: #ff006e;
+  background: linear-gradient(135deg, rgba(255, 0, 110, 0.16), rgba(255, 190, 11, 0.12));
+}
+
+.social-cta-btn.is-li:hover {
+  border-color: #00b4d8;
+  background: linear-gradient(135deg, rgba(0, 180, 216, 0.18), rgba(0, 245, 212, 0.08));
+}
+
+.social-cta-btn.is-mail:hover {
+  border-color: var(--brand-indigo);
+  background: linear-gradient(135deg, rgba(0, 245, 212, 0.16), rgba(124, 58, 237, 0.12));
+}
+
+.social-cta-arrow {
+  color: var(--brand-indigo);
+  font-size: 1rem;
+}
+
+.creative-contact-form {
+  position: relative;
+  padding: clamp(1.75rem, 3.5vw, 2.5rem) !important;
+  border-radius: 26px !important;
+  background: linear-gradient(145deg, rgba(16, 20, 34, 0.92), rgba(8, 10, 18, 0.94)) !important;
+  border: 1px solid rgba(0, 245, 212, 0.22) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(22px);
+}
+
+[data-theme="light"] .creative-contact-form {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(242, 244, 248, 0.96)) !important;
+  border-color: rgba(0, 180, 216, 0.3) !important;
+}
+
+.cf-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-indigo-glow);
+  border: 1px solid rgba(0, 245, 212, 0.28);
+}
+
+.cf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-indigo);
+}
+
+.cf-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--brand-indigo);
+}
+
+.cf-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .cf-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.creative-contact-form .field input,
+.creative-contact-form .field textarea {
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.creative-contact-form .field input:focus,
+.creative-contact-form .field textarea:focus {
+  border-color: var(--brand-indigo);
+  box-shadow: 0 0 0 3px var(--brand-indigo-glow);
+  outline: none;
+}
+
+.cf-submit-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 15px 24px !important;
+  border-radius: 16px !important;
+  font-size: 0.96rem !important;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Text-Free Visual Next-Page Anticipation Animation (Bottom Glow + Bar)
+   ========================================================================== */
+.next-page-pulse {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  pointer-events: none;
+  z-index: 3600;
+  opacity: 0;
+  transform: translateY(20px);
+  background: radial-gradient(ellipse at 50% 100%, rgba(0, 245, 212, 0.34), rgba(255, 0, 110, 0.14) 42%, transparent 72%);
+  transition: opacity 0.28s ease, transform 0.35s var(--ease-out-expo);
+}
+
+.next-page-pulse.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.next-page-pulse__line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 0%;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 18px rgba(0, 245, 212, 0.75);
+  transition: width 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.next-page-pulse.is-active .next-page-pulse__line {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Mobile Responsiveness & Touch Fixes
+   ========================================================================== */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .studio-dock {
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 6px 10px !important;
+    gap: 6px !important;
+  }
+
+  .studio-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .studio-dock .dock-link {
+    white-space: nowrap;
+    font-size: 0.72rem !important;
+    padding: 6px 10px !important;
+  }
+
+  .rik-ticker-card {
+    flex: 0 0 225px;
+  }
+
+  #showcase .coverflow-stage {
+    height: 310px !important;
+    overflow: hidden;
+  }
+
+  #showcase .coverflow-card {
+    width: 185px !important;
+    border-radius: 18px !important;
+  }
+
+  .fs-reel-stack {
+    width: 94vw;
+    gap: 1.25rem;
+  }
+
+  .fc-folders-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .social-cta-grid {
+    grid-template-columns: 1fr;
+  }
+}
