@@ -575,3 +575,9 @@ html.lenis body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Contact social buttons: one per row, text stays inside */
+.social-cta-grid { grid-template-columns: 1fr; max-width: 420px; }
+.social-cta-btn { width: 100%; min-width: 0; }
+.social-text { min-width: 0; overflow: hidden; }
+.social-handle { overflow-wrap: anywhere; }
