@@ -141,6 +141,7 @@
           if (ts) ts.textContent = v.desc || '';
           if (ti) ti.textContent = v.impact || '';
           modal.hidden = false;
+          requestAnimationFrame(() => modal.classList.add('is-open'));
           document.body.style.overflow = 'hidden';
           tv.play().catch(() => {});
         }
@@ -211,6 +212,7 @@
   const closeBtnEl = document.getElementById('modal-close');
   const closeModalSafe = () => {
     if (!modalEl) return;
+    modalEl.classList.remove('is-open');
     modalEl.hidden = true;
     document.body.style.overflow = '';
     if (tvEl) {
