@@ -257,16 +257,34 @@
     ytIds.forEach((id, idx) => {
       const wrap = document.createElement('div');
       wrap.className = 'fs-reel-frame';
-      wrap.innerHTML = `
-        <iframe
-          src="https://www.youtube.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&rel=0&modestbranding=1&playsinline=1"
-          title="AR Creations Production ${idx + 1}"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-          loading="${idx === 0 ? 'eager' : 'lazy'}"
-        ></iframe>
-      `;
+      const thumb = document.createElement('img');
+      thumb.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+      thumb.alt = `AR Creations Production ${idx + 1}`;
+      thumb.loading = 'lazy';
+      const playBtn = document.createElement('div');
+      playBtn.className = 'fs-reel-play';
+      playBtn.innerHTML = '<span class="fs-reel-play__btn" aria-hidden="true">&#9654;</span>';
+      wrap.appendChild(thumb);
+      wrap.appendChild(playBtn);
+      let iframe = null;
+      const startPlay = (withSound) => {
+        if (iframe) return;
+        iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&mute=${withSound ? 0 : 1}&loop=1&playlist=${id}&rel=0&modestbranding=1&playsinline=1${withSound ? '&controls=1' : ''}`;
+        iframe.title = `AR Creations Production ${idx + 1}`;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        wrap.appendChild(iframe);
+        playBtn.style.display = 'none';
+      };
+      const stopPlay = () => {
+        if (iframe) { iframe.remove(); iframe = null; }
+        playBtn.style.display = '';
+      };
+      wrap.addEventListener('mouseenter', () => startPlay(false));
+      wrap.addEventListener('mouseleave', stopPlay);
+      wrap.addEventListener('click', () => { stopPlay(); startPlay(true); });
       fsStack.appendChild(wrap);
     });
 
