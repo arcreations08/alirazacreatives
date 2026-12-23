@@ -109,10 +109,6 @@
           <img src="${v.tpath}" alt="${v.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;" />
           <video class="project-card__video" muted loop playsinline preload="none" data-src="${v.vpath}"></video>
         </div>
-        <div class="fc-seq-caption">
-          <h3 class="fc-seq-title">${v.title}</h3>
-          <span class="fc-seq-index">${v.tag || ''}</span>
-        </div>
       `;
       const vid = card.querySelector('video');
       if (vid) {
