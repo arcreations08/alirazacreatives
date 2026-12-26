@@ -1500,3 +1500,8 @@ section[id] {
 .booking-panel__text { color: var(--text-secondary); line-height: 1.7; margin: 0 0 var(--space-6); }
 .booking-panel__cta { text-align: center; justify-content: center; }
 .booking-panel__note { color: var(--text-muted); font-size: var(--text-sm); text-align: center; margin: var(--space-4) 0 0; }
+
+/* Fix 2026-12-26: fixed studio dock must not cover footer content */
+@media (min-width: 901px) {
+  .site-footer { padding-bottom: 96px; }
+}
