@@ -69,7 +69,7 @@
       card.setAttribute('role', 'button');
       card.setAttribute('tabindex', '0');
       card.innerHTML = `
-        <img src="${encodeURI(headerEntry.src)}" alt="${camp.name} Header" loading="lazy" />
+        <img src="${encodeURI(headerEntry.src)}" alt="${headerEntry.alt || camp.name}" loading="lazy" />
         <div class="fc-folder-meta">
           <div>
             <span class="fc-seq-index">${String(campIdx + 1).padStart(2, '0')} // CAMPAIGN</span>
@@ -129,7 +129,7 @@
       headerWrap.style.cursor = 'pointer';
       headerWrap.innerHTML = `
         <div class="fc-seq-media">
-          <img src="${encodeURI(camp.header.src)}" alt="${camp.name}" loading="eager" />
+          <img src="${encodeURI(camp.header.src)}" alt="${camp.header.alt || camp.name}" loading="eager" />
         </div>
       `;
       headerWrap.addEventListener('click', () => openLightbox(camp.header.globalIdx));
@@ -145,7 +145,7 @@
       card.className = `fc-seq-item ${sideClass}`;
       card.innerHTML = `
         <div class="fc-seq-media">
-          <img src="${encodeURI(look.src)}" alt="${camp.name}" loading="lazy" />
+          <img src="${encodeURI(look.src)}" alt="${look.alt || camp.name}" loading="lazy" />
         </div>
       `;
       card.addEventListener('click', () => openLightbox(look.globalIdx));
@@ -211,7 +211,7 @@
     currentIdx = (idx + items.length) % items.length;
     const item = items[currentIdx];
     lbImg.src = encodeURI(item.src);
-    lbImg.alt = `${item.category}`;
+    lbImg.alt = item.alt || item.category;
     lbTitle.textContent = `${item.category} (${currentIdx + 1}/${items.length})`;
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
